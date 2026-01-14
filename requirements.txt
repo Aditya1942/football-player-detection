@@ -1,0 +1,23 @@
+# Core dependencies
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+tqdm>=4.65.0
+
+# YOLO (fast, recommended)
+ultralytics>=8.0.0
+supervision>=0.20.0
+
+# RT-DETR (alternative, slower but accurate)
+transformers>=4.40.0
+timm>=0.9.0
+
+# Analytics features
+easyocr>=1.7.0           # Jersey number OCR
+scikit-learn>=1.0.0      # Team color clustering
+
+# Utilities
+matplotlib>=3.7.0
+requests>=2.31.0
