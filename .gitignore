@@ -122,7 +122,6 @@ football_models/*/weights/
 
 # Dataset and media files (large files)
 datasets/
-input/
 output/
 *.mp4
 *.avi

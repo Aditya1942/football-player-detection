@@ -1,6 +1,6 @@
-# ⚽ Football Analytics Documentation
+# ⚽ Football Player & Ball Detection
 
-Professional-grade football/soccer match analysis system with player detection, jersey number recognition, team classification, and ball possession tracking.
+Professional football/soccer player and ball detection system using state-of-the-art YOLO11 and Soccana models.
 
 ## 🚀 Quick Start
 
@@ -17,61 +17,131 @@ pip install -r requirements.txt
 
 ### Basic Usage
 ```bash
-# Detect players and ball
-python run_football.py --video match.mp4
+# Detect players and ball with YOLO11 (highest accuracy)
+python scripts/detect.py --video match.mp4 --model-type yolo11 --model-size xlarge
 
-# Full analytics with jersey numbers and possession
-python run_analytics.py --video match.mp4 --roster sample_roster.json
+# Detect with Soccana model
+python scripts/detect.py --video match.mp4 --model-type soccana
+
+# Webcam with live preview
+python scripts/detect.py --webcam --model-type yolo11 --preview
 ```
 
-## 📚 Documentation
+## 🤖 Models
 
-- **[Training Guide](TRAINING.md)** - How to train custom models
-- **[Usage Guide](USAGE.md)** - All commands and options
-- **[API Reference](API.md)** - Python API documentation
-- **[Hardware Guide](HARDWARE.md)** - Hardware recommendations
+### YOLO11 (Ultralytics)
+High-accuracy object detection model with multiple size variants:
 
-## 🏗️ Project Structure
+| Model | Accuracy | Speed | Use Case |
+|-------|----------|-------|----------|
+| `nano` | ⭐⭐ | ⭐⭐⭐⭐⭐ | Real-time, low-end hardware |
+| `small` | ⭐⭐⭐ | ⭐⭐⭐⭐ | Fast processing |
+| `medium` | ⭐⭐⭐⭐ | ⭐⭐⭐ | Balanced performance |
+| `large` | ⭐⭐⭐⭐⭐ | ⭐⭐ | High accuracy |
+| `xlarge` | ⭐⭐⭐⭐⭐⭐ | ⭐ | Maximum accuracy |
+
+### Soccana
+Specialized football detection model from HuggingFace:
+- **Model**: [Adit-jain/soccana](https://huggingface.co/Adit-jain/soccana)
+- **Dataset**: [Adit-jain/Soccana_player_ball_detection_v1](https://huggingface.co/datasets/Adit-jain/Soccana_player_ball_detection_v1)
+
+## 📁 Project Structure
 
 ```
 football/
-├── run_analytics.py       # 🎯 Main analytics script
-├── football_analytics.py  # Core analytics engine
-├── football_detector.py   # Fast YOLO detector
-├── run_football.py        # Simple detection
-├── train_football_model.py # Training script
-├── sample_roster.json     # Example team roster
-├── datasets/              # Training datasets
-├── output/                # Processed videos
-└── docs/                  # 📖 Documentation (this folder)
+├── docs/
+│   └── README.md              # This documentation
+├── models/
+│   ├── yolo11/
+│   │   └── config.py          # YOLO11 configuration
+│   └── soccana/
+│       └── config.py          # Soccana configuration
+├── scripts/
+│   ├── detect.py              # Main detection script
+│   ├── finetune_yolo11.py     # YOLO11 fine-tuning
+│   ├── finetune_soccana.py    # Soccana fine-tuning
+│   └── download_soccana_dataset.py  # Dataset download
+├── datasets/                  # Training datasets
+├── output/                    # Detection output videos
+└── requirements.txt           # Python dependencies
 ```
 
-## 🎯 Features
+## 🎯 Detection
 
-| Feature | Description |
-|---------|-------------|
-| **Player Detection** | High-accuracy YOLO11 detection |
-| **Ball Tracking** | Real-time ball position and velocity |
-| **Team Classification** | Automatic team separation by jersey colors |
-| **Jersey Numbers** | OCR-based number recognition |
-| **Ball Possession** | Track which player/team has the ball |
-| **Player Names** | Map numbers to player names via roster |
+### Command Options
+```bash
+python scripts/detect.py [OPTIONS]
+```
 
-## 📊 Output
+**Input (choose one):**
+- `--video PATH` - Video file path
+- `--webcam` - Use default webcam
+- `--stream URL` - RTSP/HTTP stream
 
-The system generates:
-- Annotated videos with player tracking
-- Ball possession statistics
-- Player jersey number detection
-- Team color classification
-- Real-time FPS monitoring
+**Model:**
+- `--model-type TYPE` - `yolo11` or `soccana`
+- `--model-size SIZE` - For YOLO11: nano, small, medium, large, xlarge
+- `--custom-model PATH` - Custom trained weights
 
-## 🤝 Contributing
+**Detection:**
+- `--conf FLOAT` - Confidence threshold (default: 0.25)
+- `--ball-conf FLOAT` - Ball detection threshold (default: 0.15)
 
-1. Fork the repository
-2. Create a feature branch
-3. Add tests for new features
-4. Submit a pull request
+**Output:**
+- `--output PATH` - Output video path
+- `--preview` - Show live preview
+- `--skip N` - Process every N frames
+
+## 🔧 Fine-tuning
+
+### YOLO11
+```bash
+# Fine-tune on custom dataset
+python scripts/finetune_yolo11.py --dataset /path/to/dataset --epochs 100
+
+# Use specific model size
+python scripts/finetune_yolo11.py --dataset /path/to/dataset --model-size large
+```
+> **Note:** Dataset path will be added later
+
+### Soccana
+```bash
+# Download dataset first
+python scripts/download_soccana_dataset.py
+
+# Fine-tune
+python scripts/finetune_soccana.py --epochs 50
+```
+
+## 📦 Dataset Setup
+
+### Soccana Dataset
+Download the Soccana football detection dataset:
+```bash
+python scripts/download_soccana_dataset.py
+
+# Or with custom output path
+python scripts/download_soccana_dataset.py --output /custom/path
+```
+
+### YOLO11 Dataset
+Dataset will be added later. Expected format:
+```
+dataset/
+├── train/
+│   ├── images/
+│   └── labels/
+├── valid/
+│   ├── images/
+│   └── labels/
+└── dataset.yaml
+```
+
+## 🎮 Controls
+
+When using `--preview`:
+- **Q** - Quit
+- **Space** - Pause/Resume
 
 ## 📝 License
 

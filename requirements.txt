@@ -1,23 +1,27 @@
-# Core dependencies
+# Football Analytics - Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core ML Framework
 torch>=2.0.0
 torchvision>=0.15.0
-numpy>=1.24.0
-pillow>=10.0.0
-opencv-python>=4.8.0
-tqdm>=4.65.0
 
-# YOLO (fast, recommended)
+# YOLO Object Detection
 ultralytics>=8.0.0
-supervision>=0.20.0
 
-# RT-DETR (alternative, slower but accurate)
-transformers>=4.40.0
-timm>=0.9.0
+# HuggingFace Integration
+transformers>=4.30.0
+datasets>=2.14.0
+huggingface_hub>=0.17.0
 
-# Analytics features
-easyocr>=1.7.0           # Jersey number OCR
-scikit-learn>=1.0.0      # Team color clustering
+# Computer Vision
+opencv-python>=4.8.0
+Pillow>=10.0.0
 
 # Utilities
-matplotlib>=3.7.0
-requests>=2.31.0
+numpy>=1.24.0
+tqdm>=4.65.0
+pyyaml>=6.0
+
+# Optional: For better performance
+# onnxruntime-gpu>=1.16.0  # For ONNX export
+# tensorrt>=8.6.0          # For TensorRT acceleration (NVIDIA only)
